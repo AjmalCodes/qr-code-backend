@@ -33,6 +33,9 @@ test('a restaurant owner can self-register and starts out pending', function () 
         'email' => 'owner@sunsetdiner.com',
         'role' => UserRole::Restaurant->value,
     ]);
+
+    $owner = User::where('email', 'owner@sunsetdiner.com')->firstOrFail();
+    expect(Restaurant::where('email', 'owner@sunsetdiner.com')->firstOrFail()->user_id)->toBe($owner->id);
 });
 
 test('registering sends a notification to the platform administrator, not the owner', function () {

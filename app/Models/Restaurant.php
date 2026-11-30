@@ -15,24 +15,8 @@ class Restaurant extends Model
 {
     use HasFactory;
 
-    // protected $fillable = [
-    //     'user_id',
-    //     'name',
-    //     'slug',
-    //     'email',
-    //     'phone',
-    //     'address',
-    //     'description',
-    //     'currency',
-    //     'logo',
-    //     'banner',
-    //     'status',
-    //     'primary_color',
-    //     'secondary_color',
-    //     'temporary_password',
-    // ];
-
     protected $fillable = [
+        'user_id',
         'name',
         'slug',
         'email',
@@ -59,6 +43,7 @@ class Restaurant extends Model
         'youtube_url',
         'x_url',
         'opening_hours',
+        'temporary_password',
     ];
 
     protected function casts(): array
