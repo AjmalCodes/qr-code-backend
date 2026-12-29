@@ -22,3 +22,15 @@ jobs:
           source: "./*"
           target: "/home/u349290910/domains/moccasin-guanaco-991686.hostingersite.com/public_html"
           rm: false
+
+      - name: Run database migrations
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          port: ${{ secrets.SSH_PORT }}
+          key: ${{ secrets.SSH_KEY }}
+          script: |
+            set -e
+            cd /home/u349290910/domains/moccasin-guanaco-991686.hostingersite.com/public_html
+            php artisan migrate --force
