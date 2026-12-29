@@ -39,6 +39,16 @@ class UpdateRestaurantSettingsRequest extends FormRequest
             'currency' => ['sometimes', 'required', 'string', 'size:3'],
             'logo' => ['sometimes', 'nullable', 'image', 'max:2048'],
             'banner' => ['sometimes', 'nullable', 'image', 'max:4096'],
+            'menu_appearance' => ['sometimes', 'array'],
+            'menu_appearance.theme' => ['sometimes', 'in:light,dark,cream'],
+            'menu_appearance.accent' => ['sometimes', 'string', 'regex:/^(default|#[0-9a-fA-F]{6})$/'],
+            'menu_appearance.layout' => ['sometimes', 'in:grid,list,large,compact'],
+            'menu_appearance.textSize' => ['sometimes', 'integer', 'in:100,115,130,150'],
+            'menu_appearance.highContrast' => ['sometimes', 'boolean'],
+            'menu_appearance.readableFont' => ['sometimes', 'boolean'],
+            'menu_appearance.textSpacing' => ['sometimes', 'boolean'],
+            'menu_appearance.highlightControls' => ['sometimes', 'boolean'],
+            'menu_appearance.reduceMotion' => ['sometimes', 'boolean'],
         ];
     }
 }

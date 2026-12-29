@@ -157,3 +157,60 @@ test('restaurant settings email must be unique among restaurants', function () {
     $response->assertStatus(422)
         ->assertJsonValidationErrors(['email']);
 });
+
+test('owner can save the menu appearance and it is returned by the profile and public menu', function () {
+    ['token' => $token, 'restaurant' => $restaurant] = createOwnerWithRestaurant();
+
+    $appearance = [
+        'theme' => 'cream',
+        'accent' => '#15803d',
+        'layout' => 'list',
+        'textSize' => 100,
+        'highContrast' => false,
+        'readableFont' => false,
+        'textSpacing' => false,
+        'highlightControls' => false,
+        'reduceMotion' => false,
+    ];
+
+    $saved = $this->withHeaders(['Authorization' => "Bearer $token"])
+        ->putJson('/api/owner/restaurant-settings', ['menu_appearance' => $appearance])
+        ->assertOk();
+
+    expect($saved->json('data.menu_appearance'))->toEqual($appearance);
+
+    expect($restaurant->refresh()->menu_appearance)->toEqual($appearance);
+
+    $profile = $this->withHeaders(['Authorization' => "Bearer $token"])
+        ->getJson('/api/owner/profile')
+        ->assertOk();
+
+    expect($profile->json('data.restaurant.menu_appearance'))->toEqual($appearance);
+
+    $menu = $this->getJson("/api/public/r/{$restaurant->slug}/menu")->assertOk();
+
+    expect($menu->json('data.restaurant.menu_appearance'))->toEqual($appearance);
+});
+
+test('the menu appearance key is present and null when nothing has been saved', function () {
+    ['restaurant' => $restaurant] = createOwnerWithRestaurant();
+
+    $response = $this->getJson("/api/public/r/{$restaurant->slug}/menu")->assertOk();
+
+    expect($response->json('data.restaurant'))->toHaveKey('menu_appearance', null);
+});
+
+test('restaurant settings update rejects invalid menu appearance values', function (string $key, mixed $value) {
+    ['token' => $token] = createOwnerWithRestaurant();
+
+    $this->withHeaders(['Authorization' => "Bearer $token"])
+        ->putJson('/api/owner/restaurant-settings', ['menu_appearance' => [$key => $value]])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(["menu_appearance.$key"]);
+})->with([
+    'theme' => ['theme', 'blue'],
+    'accent' => ['accent', 'green'],
+    'layout' => ['layout', 'table'],
+    'text size' => ['textSize', 120],
+    'boolean flag' => ['highContrast', 'yes'],
+]);

@@ -45,6 +45,7 @@ class RestaurantResource extends JsonResource
                 'x' => $this->x_url,
             ],
             'opening_hours' => $this->opening_hours,
+            'menu_appearance' => $this->menu_appearance,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

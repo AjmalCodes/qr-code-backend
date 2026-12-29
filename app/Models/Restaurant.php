@@ -44,6 +44,7 @@ class Restaurant extends Model
         'x_url',
         'opening_hours',
         'temporary_password',
+        'menu_appearance',
     ];
 
     protected function casts(): array
@@ -53,6 +54,7 @@ class Restaurant extends Model
             'latitude' => 'decimal:7',
             'longitude' => 'decimal:7',
             'opening_hours' => 'array',
+            'menu_appearance' => 'array',
         ];
     }
 
